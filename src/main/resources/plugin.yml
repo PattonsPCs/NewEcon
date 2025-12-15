@@ -1,0 +1,6 @@
+name: Economy
+version: 1.0
+main: MainPlugin
+description: An Economy Plugin I'm developing
+author: Patton
+api-version: 1.21.10

@@ -1,0 +1,4 @@
+commands:
+  balance:
+    description: "Allows player to check their balance"
+    usage: "/balance"
