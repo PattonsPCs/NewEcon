@@ -19,6 +19,7 @@ public class YamlStorage implements Storage<UUID, Integer>{
         this.fileName = fileName;
         this.file = new File(plugin.getDataFolder(), fileName);
         this.config = YamlConfiguration.loadConfiguration(file);
+        create();
     }
 
     @Override
@@ -30,20 +31,17 @@ public class YamlStorage implements Storage<UUID, Integer>{
 
     @Override
     public void save(UUID uuid, Integer balance){
-        create();
         config.set(uuid.toString(), balance);
         saveToFile();
     }
 
     @Override
     public Integer read(UUID playerID){
-        create();
         return config.getInt(playerID.toString(), 0);
     }
 
     @Override
     public void delete(UUID playerID){
-        create();
         config.set(playerID.toString(), null);
         saveToFile();
     }

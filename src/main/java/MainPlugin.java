@@ -22,7 +22,7 @@ public class MainPlugin extends JavaPlugin {
         }
 
         this.getLifecycleManager().registerEventHandler(LifecycleEvents.COMMANDS, commands -> {
-            BalanceCommand balCommand = new BalanceCommand(storage);
+            BalanceCommand balCommand = new BalanceCommand(this, storage);
             commands.registrar().register(balCommand.buildCommand(), "Checks a player's balance", List.of("bal", "money"));
         });
 

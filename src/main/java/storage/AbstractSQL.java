@@ -31,7 +31,7 @@ public abstract class AbstractSQL implements Storage<UUID, Integer> {
 
     @Override
     public void create(){
-        String sql = "CREATE TABLE IF NOT EXISTS balances(uuid CHAR(36) PRIMARY KEY, data BLOB NOT NULL)";
+        String sql = "CREATE TABLE IF NOT EXISTS balances(uuid CHAR(36) PRIMARY KEY, balance INT NOT NULL)";
         try (Connection conn = ds.getConnection(); Statement stmt = conn.createStatement()){
             stmt.executeUpdate(sql);
         } catch (SQLException e){
@@ -42,11 +42,10 @@ public abstract class AbstractSQL implements Storage<UUID, Integer> {
 
     @Override
     public void save(UUID playerID, Integer balance) {
-        String sql = "INSERT INTO balances(uuid, data) VALUES(?,?) ON DUPLICATE KEY UPDATE data = ?";
+        String sql = "INSERT INTO balances(uuid, data) VALUES(?,?) ON DUPLICATE KEY UPDATE balance = ?";
         try(Connection conn = ds.getConnection(); PreparedStatement pstmt = conn.prepareStatement(sql)){
             pstmt.setString(1, playerID.toString());
-            byte[] data = serialize(balance);
-            pstmt.setBytes(2, data);
+            pstmt.setInt(2, balance);
             pstmt.executeUpdate();
         } catch (SQLException e){
             plugin.getLogger().severe("Failed to save data: " + e);
@@ -61,8 +60,7 @@ public abstract class AbstractSQL implements Storage<UUID, Integer> {
             pstmt.setString(1, playerID.toString());
             try(ResultSet rs = pstmt.executeQuery()){
                 if(rs.next()){
-                    byte[] bytes = rs.getBytes(1);
-                    return deserialize(bytes);
+                    return rs.getInt(1);
                 }
             }
         } catch(SQLException e){
@@ -88,22 +86,4 @@ public abstract class AbstractSQL implements Storage<UUID, Integer> {
             ds.close();
         }
     }
-
-
-    private byte[] serialize(Integer balance){
-        byte[] bytes = new byte[Integer.BYTES];
-        ByteBuffer.wrap(bytes).putInt(balance);
-        return bytes;
-    }
-
-    private Integer deserialize(byte[] bytes){
-        if(bytes == null || bytes.length < Integer.BYTES){
-            return 0;
-        }
-        return ByteBuffer.wrap(bytes).getInt();
-    }
-
-
-
-
 }
