@@ -21,7 +21,7 @@ public class BalanceCommand {
                 .executes(ctx -> {
                     // TODO Make a method for grabbing information from database
                     if(ctx.getSource().getExecutor() instanceof Player player){
-                        int balance = manager.modify(player.getUniqueId());
+                        int balance = manager.read(player.getUniqueId());
                         player.sendMessage(MiniMessage.miniMessage().deserialize("<gradient:blue:green>Your balance is: </gradient> <gold><bold>" + balance));
                     }
                     return Command.SINGLE_SUCCESS;

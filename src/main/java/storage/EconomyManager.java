@@ -42,6 +42,13 @@ public class EconomyManager {
         accountCache.put(uuid, newBalance);
     }
 
+    public int read(UUID uuid) throws Exception{
+        if(!accountCache.containsKey(uuid)){
+            throw new Exception("Player is not in cache.");
+        }
+        return accountCache.get(uuid);
+    }
+
     public void save (UUID uuid) throws Exception{
         if(!accountCache.containsKey(uuid)){
             throw new Exception("Player is not in cache.");
